@@ -189,6 +189,26 @@ describe Capybara::Cuprite::Node do
       @session.click_link "some link"
     end
 
+    it "waits for a moving element to stop before scrolling it into view" do
+      # Compares positions over more than a frame, so a node moving once a frame doesn't look still.
+      stub_const("Ferrum::Node::MOVING_WAIT_DELAY", 0.05)
+      @session.visit("/cuprite/simple")
+      @session.execute_script <<~JS
+        document.body.innerHTML = `
+          <div style="height: 5000px"></div>
+          <button id="moving" style="position: absolute; top: 4000px; transition: top 0.5s linear"
+                  onclick="this.textContent = 'Clicked'">Click me</button>`;
+        const button = document.getElementById("moving");
+        button.getBoundingClientRect();
+        button.style.top = "100px";
+      JS
+
+      # base.click skips the retry with which Capybara would hide a missed click.
+      @session.find(:css, "#moving").base.click
+
+      expect(@session).to have_css("#moving", text: "Clicked")
+    end
+
     it "clicks an element inside an svg" do
       @session.visit("/cuprite/click_test")
 

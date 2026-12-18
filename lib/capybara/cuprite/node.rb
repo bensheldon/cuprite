@@ -418,6 +418,8 @@ module Capybara
       end
 
       def before_click(name, offset = {})
+        # Scroll once the node stops moving, a moving node can be scrolled to where it no longer is.
+        node.pinpoint
         js(:scrollIntoViewport)
 
         # If offset is given it may go outside of the element and likely error

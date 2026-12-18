@@ -1,3 +1,9 @@
+## [Unreleased](https://github.com/rubycdp/cuprite/compare/v1.0...main) ##
+
+### Fixed
+- Clicks wait for the element to stop moving before scrolling it into view, then take the click point from the
+  scrolled layout, so an element that was moving when the click started isn't scrolled to where it no longer is
+
 ## [1.0](https://github.com/rubycdp/cuprite/compare/v0.22...v1.0) - (Dec 2, 2026) ##
 
 ### Added
